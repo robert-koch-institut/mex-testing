@@ -9,15 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- mock wikidata `wbgetentities` endpoint, serving one asset file per entity
+- add wikidata location entities Q183 and Q679041
+
 ### Changes
 
 - upgrade mex-model to 5.3
+- reduce bundeslaender in ifsg disease seed to 01, 02, 03
 
 ### Deprecated
 
 ### Removed
 
 - removed datscha-web testdata and mocked login endpoint
+- removed static wikidata `api.php.json` asset
 
 ### Fixed
 
