@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- add endnote and voxco dummy data to assets
+
 ### Changes
 
 ### Deprecated
