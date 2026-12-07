@@ -1,12 +1,8 @@
-from typing import TYPE_CHECKING
-
 import pytest
+from fastapi.testclient import TestClient
 from starlette import status
 
 from mex.testing.middleware import API_CSP, DOCS_CSP, SECURITY_HEADERS
-
-if TYPE_CHECKING:
-    from fastapi.testclient import TestClient
 
 
 @pytest.mark.parametrize(

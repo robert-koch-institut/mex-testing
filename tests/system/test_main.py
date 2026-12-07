@@ -1,11 +1,7 @@
-from typing import TYPE_CHECKING
-
+from fastapi.testclient import TestClient
 from starlette import status
 
 from mex.common.testing import Joker
-
-if TYPE_CHECKING:  # pragma: no cover
-    from fastapi.testclient import TestClient
 
 
 def test_health_check(client: TestClient) -> None:

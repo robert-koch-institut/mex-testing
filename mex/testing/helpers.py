@@ -1,12 +1,9 @@
 from glob import escape
-from typing import TYPE_CHECKING
+from pathlib import Path
 
 from fastapi import HTTPException
 
 from mex.testing.settings import TestingSettings
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 
 def resolve_test_data_path(test_data_path: str) -> Path:

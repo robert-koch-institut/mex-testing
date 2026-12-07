@@ -9,7 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- add support for python 3.12, 3.13 and 3.15
+- include `assets` folder in the python distribution as `mex/testing/assets`
+
 ### Changes
+
+- update cruft template variables `python_version_min` to 3.12 and `python_version_max` to 3.15
+- move runtime-used imports out of `TYPE_CHECKING` blocks for python <3.14 compat
 
 ### Deprecated
 

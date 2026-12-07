@@ -1,14 +1,11 @@
 import re
 import time
-from typing import TYPE_CHECKING
+from pathlib import Path
 
 import pyodbc  # type: ignore[import-not-found]
 
 from mex.common.logging import logger
 from mex.testing.settings import TestingSettings
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 
 def connect() -> pyodbc.Connection:
