@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- fixed formatting of endnote drop asset
+
 ### Security
 
 ## [1.2.0] - 2026-12-04
