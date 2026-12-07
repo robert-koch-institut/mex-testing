@@ -6,7 +6,7 @@ authors = [{ name = "MEx Team", email = "mex@rki.de" }]
 readme = { file = "README.md", content-type = "text/markdown" }
 license = "MIT"
 urls = { Repository = "https://github.com/robert-koch-institut/mex-testing" }
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.12,<3.16"
 dependencies = [
     "fastapi>=0.141,<1",
     "mex-common>=4,<5",
@@ -134,5 +134,11 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["mex"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"assets" = "mex/testing/assets"
+
 [tool.hatch.build.targets.sdist]
 packages = ["mex"]
+
+[tool.hatch.build.targets.sdist.force-include]
+"assets" = "assets"
