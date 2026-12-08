@@ -1,9 +1,5 @@
-from typing import TYPE_CHECKING
-
+from fastapi.testclient import TestClient
 from starlette import status
-
-if TYPE_CHECKING:  # pragma: no cover
-    from fastapi.testclient import TestClient
 
 
 def test_get_wikidata_entities_single(client: TestClient) -> None:
