@@ -1,16 +1,14 @@
 import time
 from datetime import date, datetime
 from decimal import Decimal
-from typing import TYPE_CHECKING, Any
+from pathlib import Path
+from typing import Any, Self
 
 import pyodbc  # type: ignore[import-not-found]
 import pytest
 
 from mex.testing.seed import apply_seed, connect, main
 from mex.testing.settings import TestingSettings
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 NUMBERS = """
 USE tempdb;
@@ -78,7 +76,7 @@ class StubConnection:
     def __init__(self) -> None:
         self.statements: list[str] = []
 
-    def cursor(self) -> StubConnection:
+    def cursor(self) -> Self:
         return self
 
     def execute(self, statement: str) -> None:

@@ -1,9 +1,6 @@
-from typing import TYPE_CHECKING
+from collections.abc import Awaitable, Callable
 
-if TYPE_CHECKING:
-    from collections.abc import Awaitable, Callable
-
-    from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Request, Response
 
 SECURITY_HEADERS = {
     "Strict-Transport-Security": "max-age=31536000",

@@ -1,6 +1,7 @@
 import mimetypes
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import uvicorn
 from fastapi import APIRouter, FastAPI, HTTPException, Request
@@ -15,9 +16,6 @@ from mex.testing.middleware import add_security_headers
 from mex.testing.settings import TestingSettings
 from mex.testing.system.main import router as system_router
 from mex.testing.wikidata.main import router as wikidata_router
-
-if TYPE_CHECKING:
-    from collections.abc import AsyncIterator, Callable
 
 startup_tasks: list[Callable[[], Any]] = [
     TestingSettings.get,
