@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 - upgrade mex-model to 5.3
 - reduce bundeslaender in ifsg disease seed to 01, 02, 03
 - update cruft template variables `python_version_min` to 3.12 and `python_version_max` to 3.15
