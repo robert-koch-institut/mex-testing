@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changes
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.0] - 2026-12-14
+
+### Added
+
 - mock wikidata `wbgetentities` endpoint, serving one asset file per entity
 - add wikidata location entities Q183 and Q679041
 - add support for python 3.12, 3.13 and 3.15
@@ -38,8 +52,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - move the SQL seeds from `seeds/` to `assets/mssql/`; the `sql-testing-seed` image now
   reads them from `/app/assets/mssql`
 
-### Deprecated
-
 ### Removed
 
 - removed datscha-web testdata and mocked login endpoint
@@ -48,8 +60,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - fixed formatting of endnote drop asset
-
-### Security
 
 ## [1.2.0] - 2026-12-04
 
