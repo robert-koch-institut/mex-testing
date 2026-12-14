@@ -39,6 +39,26 @@ services:
       - MEX_TESTING_SQL_SEED_HOST=mssql
       - MEX_TESTING_SQL_SEED_SA_PASSWORD=${MSSQL_SA_PASSWORD:-MEx_testing1234}
     restart: "no"
+  slapd:
+    build:
+      context: .
+      dockerfile: slapd.Dockerfile
+    platform: linux/amd64
+    ports:
+      - 636:636
+    healthcheck:
+      test: [ "CMD", "ldapsearch", "-x", "-o", "tls_reqcert=never", "-H", "ldaps://localhost:636", "-b", "dc=ldapmock,dc=local", "-D", "cn=admin,dc=ldapmock,dc=local", "-w", "adminpass" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      default:
+        aliases:
+          - ldapmock.local
+    volumes:
+      - slapd-ssl:/etc/ldap/ssl
 volumes:
   data:
   mssql:
+  slapd-ssl:

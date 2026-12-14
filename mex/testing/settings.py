@@ -25,7 +25,7 @@ class TestingSettings(BaseSettings):
         validation_alias="MEX_TESTING_SQL_SEED_SA_PASSWORD",
     )
     sql_seed_directory: Path = Field(
-        Path("seeds"),
+        Path("assets/mssql"),
         description="Directory holding the `*.sql` seed files to apply.",
         validation_alias="MEX_TESTING_SQL_SEED_DIRECTORY",
     )
