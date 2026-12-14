@@ -91,6 +91,35 @@ components of the MEx project are open-sourced under the same license as well.
 - run directly using docker `make run`
 - start with docker compose `make start`
 
+### slapd image
+
+`ghcr.io/robert-koch-institut/mex-testing/slapd` is an LDAP mock based on
+`thoteam/slapd-server-mock`. On first start it renders the seed files in `/seed` (or
+`MEX_LDAP_SEED_DIR`) to LDIF and loads them. Each file is optional:
+
+- `persons.json`: list of `mex.common.seed.models.SeedPerson`, served as LDAP persons;
+  `memberOf` becomes `department` and `departmentNumber`
+- `contact-points.json`: list of `SeedContactPoint`, served as functional accounts
+  under `OU=Funktion`
+- `organizational-units.json`: list of `SeedOrganizationalUnit` (organigram format),
+  served as `groupOfNames` under `ou=Units` with the member persons
+- `config.ldif.TEMPLATE`: replaces the bundled server config
+
+The bundled default seed lives in `assets/slapd/`. Mount your own directory over `/seed`
+to replace it and run `uv run ldif <directory>` to preview the generated LDIF.
+
+The LDAP-only attributes are derived from the seed items:
+
+- `objectGUID` and `employeeID`: the seed `identifier` (`objectGUID` is derived from it
+  if it is not a UUID4)
+- `uid` and `sAMAccountName`: ASCII family name plus the first given name's initial,
+  e.g. `ExampleE` for Eiður Example; for functional accounts the local part of the
+  email; a number is appended if the name is taken, e.g. `MuellerM2`
+- `userPassword`: lowercase ASCII family name plus `123`, e.g. `example123`
+
+`LDAP_DOMAIN` (default `ldapmock.local`) and `LDAP_SECRET` (default `adminpass`) work as
+in the base image, so the admin bind is `cn=admin,dc=ldapmock,dc=local:adminpass`.
+
 ### Container verification
 
 Images released to GHCR are signed using [cosign](https://github.com/sigstore/cosign).
@@ -126,6 +155,10 @@ cosign verify-blob \
 
 - run `uv run {command} --help` to print instructions
 - run `uv run {command} --debug` for interactive debugging
+
+### ldif
+
+- `ldif` renders a directory of mex-common seed files as LDIF
 
 ### testing
 
