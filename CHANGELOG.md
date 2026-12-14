@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- mock wikidata `wbgetentities` endpoint, serving one asset file per entity
+- add wikidata location entities Q183 and Q679041
 - add support for python 3.12, 3.13 and 3.15
 - include `assets` folder in the python distribution as `mex/testing/assets`
 - publish `ghcr.io/robert-koch-institut/mex-testing/slapd`, a `thoteam/slapd-server-mock`
@@ -27,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- upgrade mex-model to 5.3
+- reduce bundeslaender in ifsg disease seed to 01, 02, 03
 - update cruft template variables `python_version_min` to 3.12 and `python_version_max` to 3.15
 - move runtime-used imports out of `TYPE_CHECKING` blocks for python <3.14 compat
 - update mex-common to 5.0.0
@@ -36,6 +40,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Deprecated
 
 ### Removed
+
+- removed datscha-web testdata and mocked login endpoint
+- removed static wikidata `api.php.json` asset
 
 ### Fixed
 
