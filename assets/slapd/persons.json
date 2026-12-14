@@ -1,0 +1,95 @@
+[
+    {
+        "email": [
+            "resolvedr@rki.de"
+        ],
+        "familyName": [
+            "Resolved"
+        ],
+        "fullName": [
+            "Resolved, Roland"
+        ],
+        "givenName": [
+            "Roland"
+        ],
+        "identifier": "00000000-0000-4000-8000-000000000001",
+        "memberOf": [
+            "parent-unit",
+            "fg99"
+        ]
+    },
+    {
+        "email": [
+            "felicitasj@rki.de"
+        ],
+        "familyName": [
+            "Felicitás"
+        ],
+        "fullName": [
+            "Felicitás, Juturna"
+        ],
+        "givenName": [
+            "Juturna"
+        ],
+        "identifier": "00000000-0000-4000-8000-000000000002",
+        "memberOf": [
+            "fg99"
+        ]
+    },
+    {
+        "email": [
+            "fictitiousf@rki.de"
+        ],
+        "familyName": [
+            "Fictitious"
+        ],
+        "fullName": [
+            "Fictitious, Frieda, Dr."
+        ],
+        "givenName": [
+            "Frieda"
+        ],
+        "identifier": "00000000-0000-4000-8000-000000000003",
+        "memberOf": [
+            "fg99"
+        ]
+    },
+    {
+        "email": [
+            "muellerm@rki.de"
+        ],
+        "familyName": [
+            "Mueller"
+        ],
+        "fullName": [
+            "Maxi Mueller"
+        ],
+        "givenName": [
+            "Maxi"
+        ],
+        "identifier": "00000000-0000-4000-8000-0000000001b0",
+        "memberOf": [
+            "fg99",
+            "Abteilung_21"
+        ]
+    },
+    {
+        "email": [
+            "examplee@rki.de"
+        ],
+        "familyName": [
+            "Example"
+        ],
+        "fullName": [
+            "Eiður Example"
+        ],
+        "givenName": [
+            "Eiður"
+        ],
+        "identifier": "00000000-0000-4000-8000-000000000315",
+        "memberOf": [
+            "fg99",
+            "Fachgebiet_99"
+        ]
+    }
+]

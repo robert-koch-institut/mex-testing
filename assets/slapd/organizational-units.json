@@ -1,0 +1,51 @@
+[
+    {
+        "identifier": "parent-unit",
+        "name": [
+            {
+                "language": "de",
+                "value": "Abteilung"
+            }
+        ],
+        "shortName": [
+            {
+                "language": "de",
+                "value": "PRNT"
+            }
+        ]
+    },
+    {
+        "identifier": "fg99",
+        "name": [
+            {
+                "language": "de",
+                "value": "Fachgebiet 99"
+            }
+        ],
+        "parentUnit": "parent-unit",
+        "shortName": [
+            {
+                "language": "de",
+                "value": "FG99"
+            }
+        ]
+    },
+    {
+        "identifier": "Abteilung_21",
+        "name": [
+            {
+                "language": "de",
+                "value": "Abteilung 21"
+            }
+        ]
+    },
+    {
+        "identifier": "Fachgebiet_99",
+        "name": [
+            {
+                "language": "de",
+                "value": "Fachgebiet 99"
+            }
+        ]
+    }
+]

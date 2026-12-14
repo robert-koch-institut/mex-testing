@@ -13,6 +13,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add wikidata location entities Q183 and Q679041
 - add support for python 3.12, 3.13 and 3.15
 - include `assets` folder in the python distribution as `mex/testing/assets`
+- publish `ghcr.io/robert-koch-institut/mex-testing/slapd`, a `thoteam/slapd-server-mock`
+  image that populates itself on startup from `SeedPerson`, `SeedContactPoint` and
+  `SeedOrganizationalUnit` files mounted at `/seed`, and add it to compose and CI
+- add `ldif` command that renders a seed directory as LDIF
+- bundle a default LDAP seed in `assets/slapd/` with five persons, four functional
+  accounts and four units, adapted from the LDIF files in mex-backend and
+  mex-extractors; switching to it means migrating these values:
+  - `employeeID` is the seed identifier (was e.g. `42` or `abc`)
+  - `uid`/`sAMAccountName` are derived, e.g. `MuellerM`, `ExampleE`, `contactc`
+  - `userPassword` is `<lowercase ascii family name>123`, e.g. `example123`
+  - `department`/`departmentNumber` hold unit identifiers, e.g. `fg99` (was `FG99`)
+  - units are `groupOfNames` entries under `ou=Units`, which replace the backend's
+    `Abteilung_21` and `Fachgebiet_99` groups
 
 ### Changes
 
@@ -21,6 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - reduce bundeslaender in ifsg disease seed to 01, 02, 03
 - update cruft template variables `python_version_min` to 3.12 and `python_version_max` to 3.15
 - move runtime-used imports out of `TYPE_CHECKING` blocks for python <3.14 compat
+- update mex-common to 5.0.0
+- move the SQL seeds from `seeds/` to `assets/mssql/`; the `sql-testing-seed` image now
+  reads them from `/app/assets/mssql`
 
 ### Deprecated
 

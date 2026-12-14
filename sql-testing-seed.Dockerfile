@@ -35,7 +35,7 @@ LABEL org.opencontainers.image.vendor="robert-koch-institut"
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONOPTIMIZE=1
 
-ENV MEX_TESTING_SQL_SEED_DIRECTORY=/app/seeds
+ENV MEX_TESTING_SQL_SEED_DIRECTORY=/app/assets/mssql
 
 WORKDIR /app
 
@@ -54,7 +54,7 @@ RUN apt-get update \
     && ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc libgssapi-krb5-2 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY seeds/ /app/seeds/
+COPY assets/mssql/ /app/assets/mssql/
 
 USER 10001
 

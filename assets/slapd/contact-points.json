@@ -1,0 +1,26 @@
+[
+    {
+        "email": [
+            "contactc@rki.de"
+        ],
+        "identifier": "00000000-0000-4000-8000-000000000004"
+    },
+    {
+        "email": [
+            "opendata@rki.de"
+        ],
+        "identifier": "00000000-0000-4000-8000-000000000005"
+    },
+    {
+        "email": [
+            "help@account.test"
+        ],
+        "identifier": "00000000-0000-4000-8000-00000000007b"
+    },
+    {
+        "email": [
+            "info@mail.provider"
+        ],
+        "identifier": "00000000-0000-4000-8000-00000000021f"
+    }
+]

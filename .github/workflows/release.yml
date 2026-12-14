@@ -127,6 +127,20 @@ jobs:
             ${{ env.IMAGE }}:${{ github.sha }}
           outputs: type=image,oci-mediatypes=true
 
+      - name: Build, tag and push slapd image
+        id: push_slapd_step
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}/slapd
+        with:
+          context: .
+          file: slapd.Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+          outputs: type=image,oci-mediatypes=true
+
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
@@ -141,6 +155,12 @@ jobs:
       - name: Sign sql-testing-seed image keyless
         env:
           IMAGE: ghcr.io/${{ github.repository }}/sql-testing-seed@${{ steps.push_seed_step.outputs.digest }}
+        run: |
+          cosign sign --yes "$IMAGE"
+
+      - name: Sign slapd image keyless
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}/slapd@${{ steps.push_slapd_step.outputs.digest }}
         run: |
           cosign sign --yes "$IMAGE"
 
@@ -161,6 +181,18 @@ jobs:
           IMAGE: ghcr.io/${{ github.repository }}/sql-testing-seed
           TAG: ${{ needs.release.outputs.tag }}
           DIGEST: ${{ steps.push_seed_step.outputs.digest }}
+        run: |
+          docker buildx imagetools create \
+            --tag "${IMAGE}:latest" \
+            --tag "${IMAGE}:${TAG}" \
+            --prefer-index=false \
+            "${IMAGE}@${DIGEST}"
+
+      - name: Apply slapd release tags
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}/slapd
+          TAG: ${{ needs.release.outputs.tag }}
+          DIGEST: ${{ steps.push_slapd_step.outputs.digest }}
         run: |
           docker buildx imagetools create \
             --tag "${IMAGE}:latest" \
