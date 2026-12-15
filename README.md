@@ -120,6 +120,28 @@ The LDAP-only attributes are derived from the seed items:
 `LDAP_DOMAIN` (default `ldapmock.local`) and `LDAP_SECRET` (default `adminpass`) work as
 in the base image, so the admin bind is `cn=admin,dc=ldapmock,dc=local:adminpass`.
 
+### LDAP pytest plugin
+
+`mex.testing.ldap` provides LDAP fixtures that are built from the bundled seed with
+the same rules as the slapd image, so they always match what the mock server serves.
+Add `mex-testing` as a dev dependency and load the plugin in your `conftest.py`
+instead of `mex.common.testing.mocked_ldap`:
+
+```python
+pytest_plugins = ("mex.common.testing.plugin", "mex.testing.ldap")
+```
+
+- `ldap_seed_persons`, `ldap_seed_functional_accounts` and named actors such as
+  `ldap_roland_resolved`, `ldap_maxi_mueller` or `ldap_contact_point`
+- extracted counterparts such as `roland_resolved` and `contact_point`; these need
+  the project fixtures `mocked_units_by_identifier_in_primary_source` and
+  `extracted_organization_rki`
+- `mocked_ldap` runs each test against a patched `LDAPConnector` and, if
+  `MEX_LDAP_SEARCH_BASE` is set, against the slapd service
+- `mocked_backend_ldap` patches the LDAP lookups of `BackendApiConnector`
+
+`ldap_seed_actors(directory)` builds the actors for a custom seed directory.
+
 ### Container verification
 
 Images released to GHCR are signed using [cosign](https://github.com/sigstore/cosign).
