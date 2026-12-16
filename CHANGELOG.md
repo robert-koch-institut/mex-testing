@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changes
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.1.0] - 2026-12-16
+
+### Added
+
 - pytest plugin `mex.testing.ldap` with LDAP fixtures built from the default slapd
   seed, so projects no longer keep copies of it: `ldap_seed_persons`,
   `ldap_seed_functional_accounts`, named persons such as `ldap_roland_resolved` and
@@ -25,14 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   wildcards ignore case, results come in slapd's order and an offset past the end
   raises
 - CI runs the `mocked_ldap` tests against the slapd service as well
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [2.0.0] - 2026-12-14
 
