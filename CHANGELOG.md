@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- kvis seed: rename field value lists `STRING` and `BOOL` to `KreisFV` and `SexFV`
+  to match the updated kvis mapping in mex-extractors
 - the patched `mocked_ldap` connector filters like slapd: `*` requires the attribute,
   wildcards ignore case, results come in slapd's order and an offset past the end
   raises

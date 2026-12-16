@@ -35,15 +35,15 @@ INSERT INTO Mex.vKVISVariables (
 )
 VALUES
     ('file with integers', 'integer field', 'some integer field', 'int', 'Integer', NULL),
-    ('file with strings and bools', 'string field', 'some text field', 'str', 'string', 'STRING'),
-    ('file with strings and bools', 'bool field', 'a boolean field for flagging', 'bool', 'boolean', 'BOOL');
+    ('file with strings and bools', 'string field', 'some text field', 'str', 'string', 'KreisFV'),
+    ('file with strings and bools', 'bool field', 'a boolean field for flagging', 'bool', 'boolean', 'SexFV');
 GO
 
 INSERT INTO Mex.vKVISFieldValues (FieldValueListName, FieldValue, FieldValueLongText)
 VALUES
-    ('STRING', 'one', 'the number one'),
-    ('STRING', 'two', 'the number two'),
-    ('STRING', 'three', 'the number three'),
-    ('BOOL', '0', 'it is false'),
-    ('BOOL', '1', 'it is true');
+    ('KreisFV', 'one', 'the number one'),
+    ('KreisFV', 'two', 'the number two'),
+    ('KreisFV', 'three', 'the number three'),
+    ('SexFV', '0', 'it is false'),
+    ('SexFV', '1', 'it is true');
 GO
