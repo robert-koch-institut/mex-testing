@@ -33,6 +33,9 @@ from typing import Any
 logger = logging.getLogger("mex.testing.ldif")
 
 SeedItem = Mapping[str, Any]
+Entry = tuple[str, dict[str, list[str]]]
+
+SEED_FILE_NAMES = ("persons.json", "contact-points.json", "organizational-units.json")
 
 # RFC 4514 characters that need escaping inside an attribute value of a DN
 _DN_SPECIAL = re.compile(r'([,+"\\<>;=])')
@@ -91,13 +94,16 @@ def ascii_fold(value: str) -> str:
     return "".join(c for c in decomposed if c.isascii() and c.isalnum())
 
 
-def render_entries(
+def build_entries(
     persons: Sequence[SeedItem],
     contact_points: Sequence[SeedItem],
     units: Sequence[SeedItem],
     domain: str,
-) -> list[str]:
-    """Render seed items as LDIF records in an order that `ldapadd` can load."""
+) -> list[Entry]:
+    """Build the LDAP entries for the seed items in an order `ldapadd` can load.
+
+    Each entry is a distinguished name and its attributes, without empty values.
+    """
     base = ",".join(f"dc={part}" for part in domain.split("."))
     unit_ids = {unit["identifier"] for unit in units}
     taken: set[str] = set()
@@ -113,10 +119,8 @@ def render_entries(
         taken.add(candidate.casefold())
         return candidate
 
-    records = [
-        format_entry(
-            f"{rdn},{base}", {"objectClass": ["top", "organizationalUnit"], "ou": [ou]}
-        )
+    records: list[Entry] = [
+        (f"{rdn},{base}", {"objectClass": ["top", "organizationalUnit"], "ou": [ou]})
         for rdn, ou in [("OU=Funktion", "Funktion"), ("ou=Units", "Units")]
     ]
     members: dict[str, list[str]] = {}
@@ -151,7 +155,7 @@ def render_entries(
             "userPassword": [f"{(folded or account).lower()}123"],
             "uid": [account],
         }
-        records.append(format_entry(dn, {k: v for k, v in attributes.items() if v}))
+        records.append((dn, {k: v for k, v in attributes.items() if v}))
     for contact_point in contact_points:
         identifier = contact_point["identifier"]
         local_part = contact_point["email"][0].partition("@")[0]
@@ -167,7 +171,7 @@ def render_entries(
             "sAMAccountName": [account],
             "uid": [account],
         }
-        records.append(format_entry(f"uid={account},OU=Funktion,{base}", attributes))
+        records.append((f"uid={account},OU=Funktion,{base}", attributes))
     for unit in units:
         identifier = unit["identifier"]
         attributes = {
@@ -178,7 +182,7 @@ def render_entries(
             "member": members.get(identifier, [base]),
         }
         dn = f"cn={escape_dn_value(identifier)},ou=Units,{base}"
-        records.append(format_entry(dn, attributes))
+        records.append((dn, attributes))
     logger.info(
         "rendered %s persons, %s contact points and %s units",
         len(persons),
@@ -188,19 +192,38 @@ def render_entries(
     return records
 
 
-def render(seed_directory: Path, domain: str = "ldapmock.local") -> str:
-    """Render the seed files in a directory as one LDIF document."""
+def render_entries(
+    persons: Sequence[SeedItem],
+    contact_points: Sequence[SeedItem],
+    units: Sequence[SeedItem],
+    domain: str,
+) -> list[str]:
+    """Render seed items as LDIF records in an order that `ldapadd` can load."""
+    return [
+        format_entry(dn, attributes)
+        for dn, attributes in build_entries(persons, contact_points, units, domain)
+    ]
+
+
+def load_seed(
+    seed_directory: Path,
+) -> tuple[list[SeedItem], list[SeedItem], list[SeedItem]]:
+    """Load the persons, contact points and units of a seed directory.
+
+    Each file is optional and missing ones yield an empty list.
+    """
 
     def load(name: str) -> list[SeedItem]:
         path = seed_directory / name
         return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
 
-    records = render_entries(
-        load("persons.json"),
-        load("contact-points.json"),
-        load("organizational-units.json"),
-        domain,
-    )
+    persons, contact_points, units = (load(name) for name in SEED_FILE_NAMES)
+    return persons, contact_points, units
+
+
+def render(seed_directory: Path, domain: str = "ldapmock.local") -> str:
+    """Render the seed files in a directory as one LDIF document."""
+    records = render_entries(*load_seed(seed_directory), domain)
     return "version: 1\n\n" + "\n\n".join(records) + "\n"
 
 

@@ -9,7 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- pytest plugin `mex.testing.ldap` with LDAP fixtures built from the default slapd
+  seed, so projects no longer keep copies of it: `ldap_seed_persons`,
+  `ldap_seed_functional_accounts`, named persons such as `ldap_roland_resolved` and
+  their extracted counterparts such as `roland_resolved`, and `mocked_ldap` and
+  `mocked_backend_ldap`, which replace the ones in `mex.common.testing.mocked_ldap`
+- `ldif.build_entries` and `ldif.load_seed`, which the plugin and `render` share
+- add support for python 3.11
+
 ### Changes
+
+- the patched `mocked_ldap` connector filters like slapd: `*` requires the attribute,
+  wildcards ignore case, results come in slapd's order and an offset past the end
+  raises
+- CI runs the `mocked_ldap` tests against the slapd service as well
 
 ### Deprecated
 
@@ -46,7 +59,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 - upgrade mex-model to 5.3
 - reduce bundeslaender in ifsg disease seed to 01, 02, 03
-- update cruft template variables `python_version_min` to 3.12 and `python_version_max` to 3.15
 - move runtime-used imports out of `TYPE_CHECKING` blocks for python <3.14 compat
 - update mex-common to 5.0.0
 - move the SQL seeds from `seeds/` to `assets/mssql/`; the `sql-testing-seed` image now
