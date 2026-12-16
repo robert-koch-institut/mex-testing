@@ -19,7 +19,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from fnmatch import fnmatchcase
 from functools import cache
 from pathlib import Path
-from typing import Final
+from typing import Final, TypeVar
 from unittest.mock import MagicMock
 
 import pytest
@@ -134,7 +134,11 @@ def _attribute_matches(actor: LDAPActor, attribute: str, pattern: str) -> bool:
     return any(fnmatchcase(v.lower(), pattern.lower()) for v in values)
 
 
-def _paginate[ItemT](
+ItemT = TypeVar("ItemT")
+ActorT = TypeVar("ActorT", bound=LDAPActor)
+
+
+def _paginate(
     matched: Sequence[ItemT], offset: int, limit: int
 ) -> PaginatedItemsContainer[ItemT]:
     """Return one page of items, raising like the `LDAPConnector` does."""
@@ -149,9 +153,7 @@ def _paginate[ItemT](
     )
 
 
-def _match_persons[ActorT: LDAPActor](
-    actors: Iterable[ActorT], **kwargs: str
-) -> list[ActorT]:
+def _match_persons(actors: Iterable[ActorT], **kwargs: str) -> list[ActorT]:
     """Filter actors like `LDAPConnector.get_persons`."""
     filters = {_ATTRIBUTE_BY_KWARG[k]: _sanitize(v) for k, v in kwargs.items()}
     for attribute in _ATTRIBUTE_BY_KWARG.values():
@@ -164,7 +166,7 @@ def _match_persons[ActorT: LDAPActor](
     ]
 
 
-def _match_functional_accounts[ActorT: LDAPActor](
+def _match_functional_accounts(
     actors: Iterable[ActorT], mail: str = "*"
 ) -> list[ActorT]:
     """Filter actors like `LDAPConnector.get_functional_accounts`."""
@@ -176,9 +178,7 @@ def _match_functional_accounts[ActorT: LDAPActor](
     ]
 
 
-def _match_query[ActorT: LDAPActor](
-    actors: Iterable[ActorT], query: str = "*"
-) -> list[ActorT]:
+def _match_query(actors: Iterable[ActorT], query: str = "*") -> list[ActorT]:
     """Filter actors like `LDAPConnector.get_persons_or_functional_accounts`."""
     pattern = _sanitize(query)
     return [
