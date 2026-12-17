@@ -5,6 +5,7 @@ set -euo pipefail
 
 SEED_DIR="${MEX_LDAP_SEED_DIR:-/seed}"
 BOOTSTRAP_DIR=/tmp/bootstrap
+export MEX_LDAP_TLS_DIR="${MEX_LDAP_TLS_DIR:-/etc/ldap/ssl}"
 mkdir -p "${BOOTSTRAP_DIR}"
 
 if [ -f "${SEED_DIR}/config.ldif.TEMPLATE" ]; then

@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- slapd image: `MEX_LDAP_TLS_DIR` (default `/etc/ldap/ssl`) sets the directory slapd
+  reads `ldap.crt` and `ldap.key` from
+
 ### Changes
 
 ### Deprecated
@@ -16,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 ### Fixed
+
+- slapd image: a custom TLS keypair can now be used, e.g. under Apptainer; the base
+  image overwrites `/etc/ldap/ssl` and runs `chown` on `/etc/ldap` at every start, so
+  a keypair mounted there was replaced or failed to start with a read-only mount
 
 ### Security
 
