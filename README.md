@@ -120,6 +120,11 @@ The LDAP-only attributes are derived from the seed items:
 `LDAP_DOMAIN` (default `ldapmock.local`) and `LDAP_SECRET` (default `adminpass`) work as
 in the base image, so the admin bind is `cn=admin,dc=ldapmock,dc=local:adminpass`.
 
+`MEX_LDAP_TLS_DIR` (default `/etc/ldap/ssl`) is the directory slapd reads `ldap.crt` and
+`ldap.key` from. The base image overwrites `/etc/ldap/ssl` with a self-signed pair and
+runs `chown` on `/etc/ldap` at every start, so mount your own keypair somewhere else,
+e.g. `--bind certs:/mex/ssl:ro --env MEX_LDAP_TLS_DIR=/mex/ssl` under Apptainer.
+
 ### LDAP pytest plugin
 
 `mex.testing.ldap` provides LDAP fixtures that are built from the bundled seed with
