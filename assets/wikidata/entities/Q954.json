@@ -1,0 +1,24 @@
+{
+    "claims": {
+        "P1566": [
+            {
+                "mainsnak": {
+                    "datavalue": {
+                        "value": "878675"
+                    }
+                }
+            }
+        ]
+    },
+    "id": "Q954",
+    "labels": {
+        "de": {
+            "language": "de",
+            "value": "Simbabwe"
+        },
+        "en": {
+            "language": "en",
+            "value": "Zimbabwe"
+        }
+    }
+}
