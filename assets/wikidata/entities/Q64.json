@@ -1,0 +1,24 @@
+{
+    "claims": {
+        "P1566": [
+            {
+                "mainsnak": {
+                    "datavalue": {
+                        "value": "2950159"
+                    }
+                }
+            }
+        ]
+    },
+    "id": "Q64",
+    "labels": {
+        "de": {
+            "language": "de",
+            "value": "Berlin"
+        },
+        "en": {
+            "language": "en",
+            "value": "Berlin"
+        }
+    }
+}

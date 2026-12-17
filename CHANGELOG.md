@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- mock wikidata SPARQL endpoint, serving `?item` bindings per `wd:{QID}` asset file
+- add wikidata region entity Q64 and SPARQL bindings for federated states (Q1221156)
+- add wikidata country entity Q954, completing the extractors' country list
+
 ### Changes
 
 ### Deprecated
@@ -16,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 ### Fixed
+
+- wikidata mock flags missing entities with `"missing": true` (`formatversion=2`)
 
 ### Security
 
