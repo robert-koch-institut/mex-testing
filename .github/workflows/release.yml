@@ -114,7 +114,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:${{ steps.commit.outputs.sha }}
           outputs: type=image,oci-mediatypes=true
 
       - name: Build, tag and push sql-testing-seed image
@@ -127,7 +127,7 @@ jobs:
           file: sql-testing-seed.Dockerfile
           push: true
           tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:${{ steps.commit.outputs.sha }}
           outputs: type=image,oci-mediatypes=true
 
       - name: Build, tag and push slapd image
@@ -141,7 +141,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:${{ steps.commit.outputs.sha }}
           outputs: type=image,oci-mediatypes=true
 
       - name: Install cosign
